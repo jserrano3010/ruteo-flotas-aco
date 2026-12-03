@@ -1,0 +1,13 @@
+format: jb-book
+root: index
+chapters:
+  - file: 01_problema
+  - file: 02_objetivos
+  - file: 03_glosario
+  - file: 04_marco_conceptual
+  - file: 05_metodologia
+  - file: 06_resultados
+  - file: 07_comparacion
+  - file: 08_hoja_de_ruta
+  - file: 09_bibliografia
+  - file: anexo_verificacion

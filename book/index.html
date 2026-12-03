@@ -1,0 +1,61 @@
+<!doctype html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Documento técnico · Ruteo de flotas con colonia de hormigas</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+body{background:#f5f8fc}.book-root{display:flex;min-height:100vh}.book-sidebar{width:270px;background:#10213a;color:#bfcde1;flex-shrink:0;padding:27px 20px;position:sticky;top:0;height:100vh;overflow-y:auto}.book-sidebar h2{color:#fff;font-size:19px;line-height:1.3;margin:10px 0}.book-sidebar p{color:#a3b4cb;font-size:12px;line-height:1.7}.book-nav{display:grid;gap:5px;margin-top:22px}.book-nav button{padding:10px 12px;text-align:left;background:transparent;border:0;color:#b6cce0;border-radius:9px;font-weight:600;font-size:12.5px;cursor:pointer}.book-nav button:hover,.book-nav button.active{color:#fff;background:#2b4261}.book-content{padding:32px 45px;max-width:1040px;width:100%;margin:0 auto}.book-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 25px;padding-bottom:15px;border-bottom:1px solid #dce4ee}.controls{display:flex;gap:8px;flex-wrap:wrap}.book-page{background:#fff;box-shadow:0 6px 30px rgba(22,39,70,.055);border:1px solid #e5eaf2;border-radius:17px;padding:40px 48px;min-height:66vh}.book-page h1{font-size:31px;letter-spacing:-.03em;line-height:1.2;color:#142943}.book-page h2{font-size:22px;margin-top:30px;color:#173b56}.book-page h3{font-size:17px;margin-top:22px}.book-page p,.book-page li{font-size:14px;line-height:1.8;color:#3c536b}.book-page code{background:#ecf2fa;padding:2px 5px;border-radius:4px;font-size:12px}.book-page pre{padding:16px 18px;background:#f1f5f9;overflow:auto;border-radius:10px;font-size:12px;line-height:1.55}.book-page pre code{background:transparent;padding:0}.book-page table{border-collapse:collapse;width:100%;font-size:12.5px;margin:14px 0;display:block;overflow-x:auto}.book-page th{background:#f2f6fa;color:#527086;font-size:11.5px}.book-page th,.book-page td{padding:9px 11px;text-align:left;border-bottom:1px solid #e6eaf2}.book-page blockquote{border-left:3px solid #008e89;padding:12px 15px;background:#eff9f7;margin:18px 0}.book-page img{max-width:100%;border:1px solid #e3eaf2;border-radius:12px;margin:10px 0}.book-page hr{border:0;border-top:1px solid #e7ecf4;margin:30px 0}.book-page a{word-break:break-word}.book-page .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.nb-cell{margin:14px 0}.nb-in{border-left:3px solid #3a76bd}.nb-out{border-left:3px solid #0a958a;background:#f6fbfa!important}.nb-label{font-size:10px;font-weight:800;letter-spacing:.08em;color:#7d8ea3;margin-bottom:3px}
+.mobile-chapters{display:none}@media(max-width:780px){.book-sidebar{display:none}.book-content{padding:12px}.book-page{padding:24px 20px}.mobile-chapters{display:block;width:100%;margin:12px 0;padding:12px}}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script></head>
+<body><div class="book-root"><aside class="book-sidebar">
+<div class="eyebrow" style="color:#81cfc8">Documento técnico · Jupyter Book</div><h2>Ruteo inteligente de flotas con capacidad limitada</h2>
+<p>Investigadores: Jairo Andrés Serrano Meléndez · Edwin Yunis<br>Tutor: Alcides Santander<br>Maestría en Ingeniería Industrial<br>Universidad del Norte · 2026</p>
+<div class="book-nav" id="navigation"></div>
+<div style="margin-top:28px"><a href="../index.html" style="color:#a8e3d9;font-size:12px">← Volver al tablero</a></div>
+</aside><main class="book-content">
+<div class="book-top"><div><span class="eyebrow">Propuesta de I+D · Logística y distribución</span></div><div class="controls"><a class="btn" href="../data/resultados_aco.json" download>↓ Resultados (.json)</a><a class="btn" href="anexo_verificacion.ipynb" download>↓ Cuaderno (.ipynb)</a><a class="btn btn-primary" href="../index.html">Tablero ↗</a></div></div>
+<select class="mobile-chapters select" id="mobile-chapters" aria-label="Capítulos"></select>
+<article class="book-page" id="chapter" aria-live="polite"><p>Abriendo documento…</p></article>
+<p class="footer">Maestría en Ingeniería Industrial · Universidad del Norte · Investigadores: Jairo Andrés Serrano Meléndez y Edwin Yunis · Tutor: Alcides Santander · 2026</p>
+</main></div>
+<script>
+const PAGES=[['Resumen ejecutivo','index.md'],['1 · El problema','01_problema.md'],['2 · Objetivos y alcance','02_objetivos.md'],['3 · Glosario','03_glosario.md'],['4 · Marco conceptual','04_marco_conceptual.md'],['5 · Metodología','05_metodologia.md'],['6 · Resultados','06_resultados.md'],['7 · Comparación y valor','07_comparacion.md'],['8 · Hoja de ruta de I+D','08_hoja_de_ruta.md'],['9 · Bibliografía','09_bibliografia.md'],['Anexo · Verificación','anexo_verificacion.ipynb']];
+const nav=document.getElementById('navigation'),drop=document.getElementById('mobile-chapters');
+PAGES.forEach(([name,file])=>{const b=document.createElement('button');b.textContent=name;b.dataset.file=file;b.onclick=()=>openPage(file);nav.appendChild(b);const o=document.createElement('option');o.value=file;o.textContent=name;drop.appendChild(o)});
+drop.addEventListener('change',e=>openPage(e.target.value));
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const txt=x=>Array.isArray(x)?x.join(''):(x||'');
+function renderNotebook(nb){
+ let h='';
+ nb.cells.forEach(c=>{
+  if(c.cell_type==='markdown'){h+=`<div class="nb-cell">${marked.parse(txt(c.source))}</div>`;return}
+  h+=`<div class="nb-cell"><div class="nb-label">CÓDIGO</div><pre class="nb-in"><code>${esc(txt(c.source))}</code></pre>`;
+  (c.outputs||[]).forEach(o=>{
+   if(o.output_type==='stream'&&o.name==='stdout')h+=`<div class="nb-label">SALIDA</div><pre class="nb-out">${esc(txt(o.text))}</pre>`;
+   else if(o.data&&o.data['image/png'])h+=`<img alt="Salida gráfica" src="data:image/png;base64,${txt(o.data['image/png']).trim()}">`;
+   else if(o.data&&o.data['text/plain'])h+=`<pre class="nb-out">${esc(txt(o.data['text/plain']))}</pre>`;
+  });
+  h+='</div>';
+ });
+ return h;
+}
+async function openPage(file){
+ if(!PAGES.some(x=>x[1]===file))file='index.md';
+ const panel=document.getElementById('chapter');panel.textContent='Abriendo documento…';
+ document.querySelectorAll('#navigation button').forEach(b=>b.classList.toggle('active',b.dataset.file===file));
+ drop.value=file;history.replaceState(null,'','#'+file.replace(/\.(md|ipynb)$/,''));
+ try{
+  const res=await fetch('./'+file,{cache:'no-cache'});if(!res.ok)throw new Error('HTTP '+res.status);
+  if(file.endsWith('.ipynb'))panel.innerHTML=renderNotebook(await res.json());
+  else{const maths=[];let md=(await res.text()).replace(/\$\$[\s\S]+?\$\$/g,m=>{maths.push(m);return '@@MATH'+(maths.length-1)+'@@'});
+   panel.innerHTML=marked.parse(md).replace(/@@MATH(\d+)@@/g,(_,i)=>esc(maths[+i]))}
+  panel.querySelectorAll('a[href]').forEach(a=>{const h=a.getAttribute('href');if(/^[0-9a-z_]+\.(md|ipynb)$/.test(h)){a.addEventListener('click',e=>{e.preventDefault();openPage(h)})}});
+  if(window.renderMathInElement)renderMathInElement(panel,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+  window.scrollTo({top:0,behavior:'instant'});
+ }catch(e){panel.innerHTML='<h2>Capítulo no disponible</h2><p>No se pudo cargar este capítulo. Ábrelo desde el sitio publicado o desde el repositorio.</p>'}
+}
+const ini=(location.hash.slice(1)||'index');openPage(PAGES.find(p=>p[1].startsWith(ini+'.'))?.[1]||'index.md');
+</script></body></html>

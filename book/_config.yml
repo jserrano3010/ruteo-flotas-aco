@@ -1,0 +1,17 @@
+title: "Ruteo inteligente de flotas con capacidad limitada"
+author: "Jairo Andrés Serrano Meléndez y Edwin Yunis · Tutor: Alcides Santander"
+copyright: "2026"
+logo: ""
+execute:
+  execute_notebooks: off
+parse:
+  myst_enable_extensions:
+    - dollarmath
+    - amsmath
+html:
+  use_repository_button: true
+  use_issues_button: false
+repository:
+  url: "https://github.com/jserrano3010/ruteo-flotas-aco"
+  path_to_book: book
+  branch: main
