@@ -38,6 +38,8 @@ Reimann, M., Doerner, K., & Hartl, R. F. (2004). D-Ants: Savings based ants divi
 
 Semana. (2026). *Empresas en Colombia apuestan por el renting ante el aumento de costos logísticos* [Cita la Encuesta Nacional Logística del Departamento Nacional de Planeación]. https://www.semana.com/vehiculos/articulo/empresas-en-colombia-apuestan-por-el-renting-ante-el-aumento-de-costos-logisticos/202647/
 
+Stützle, T., & Hoos, H. H. (2000). MAX–MIN Ant System. *Future Generation Computer Systems, 16*(8), 889–914. https://doi.org/10.1016/S0167-739X(00)00043-1
+
 Toth, P., & Vigo, D. (Eds.). (2014). *Vehicle routing: Problems, methods, and applications* (2.ª ed.). SIAM. https://doi.org/10.1137/1.9781611973594
 
 Uchoa, E., Pecin, D., Pessoa, A., Poggi, M., Vidal, T., & Subramanian, A. (2017). New benchmark instances for the capacitated vehicle routing problem. *European Journal of Operational Research, 257*(3), 845–858. https://doi.org/10.1016/j.ejor.2016.08.012

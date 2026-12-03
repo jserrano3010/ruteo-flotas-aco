@@ -39,6 +39,20 @@ Después de cada iteración, la feromona se **evapora** (factor 1 − ρ) y se *
 
 **ACO en ruteo de vehículos.** Bullnheimer, Hartl y Strauss (1999) adaptaron el Ant System al VRP: la hormiga vuelve al depósito cuando la capacidad o la longitud máxima impiden seguir. Reimann, Doerner y Hartl (2004) mostraron que combinar ACO con heurísticas específicas del problema y con búsqueda local produce resultados competitivos. Nuestra propuesta sigue esa línea.
 
+### Tres formas de actualizar la feromona
+
+La evaporación y la regla de probabilidad son iguales en los tres esquemas. Lo que cambia es **quién deposita feromona y cuánto**:
+
+| Esquema | Cómo funciona | Conviene usarlo cuando… |
+|---|---|---|
+| **Ant System** (Dorigo et al., 1996) | Todas las hormigas depositan Q/L<sub>k</sub> en la ruta que recorrieron | El problema es pequeño o mediano, se combina con búsqueda local, se necesita explicar cada paso o se quiere mantener la diversidad |
+| **Elitista** (Dorigo et al., 1996) | Todas depositan y, además, la mejor ruta conocida recibe un refuerzo extra e·Q/L<sub>mejor</sub> en cada iteración | Hay poco tiempo de cómputo, ya se conoce una buena ruta que vale la pena explotar o se busca convergencia rápida |
+| **MAX-MIN** (Stützle y Hoos, 2000) | Solo deposita la mejor hormiga y la feromona se mantiene entre un piso τ<sub>min</sub> y un techo τ<sub>max</sub>, para que ninguna ruta sea obligatoria ni imposible | El problema es grande, hay muchos óptimos locales, las corridas son largas o hay riesgo de estancamiento |
+
+En esta propuesta se usa **Ant System**; los otros dos esquemas se presentan como referencia conceptual.
+
+![Tres formas de actualizar la feromona](../assets/gif4_esquemas_feromona.gif)
+
 ## 4.4 Búsqueda local 2-OPT
 
 Croes (1958) propuso el intercambio de dos arcos para el agente viajero, y Lin (1965) lo generalizó a los movimientos k-opt. En un viaje se eligen dos arcos (a, b) y (c, e) y se reemplazan por (a, c) y (b, e), invirtiendo el tramo b … c. El cambio se acepta si
